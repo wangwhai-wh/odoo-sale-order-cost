@@ -47,7 +47,7 @@ class TestSaleOrderCost(TransactionCase):
 
     def test_loss_allowed_with_group(self):
         group = self.env.ref('sale_order_cost.group_ignore_loss')
-        self.env.user.groups_id = [(4, group.id)]
+        self.env.user.group_ids = [(4, group.id)]
         order = self._make_order(10, 80.0, unit_cost=90.0)
         order.action_confirm()
         self.assertEqual(order.state, 'sale')
